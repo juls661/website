@@ -1,13 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>My Webserver</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1237bd">
+  <title>Julian | Student, AI &amp; photography</title>
+  <meta name="description" content="Meet Julian, a student who is pro AI and exploring a future in real estate photography. Learn about his interests and get in touch.">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
-<body>
-    <h1>Deployment Successful!</h1>
-    <p>Hosted on my Debian Chromebook.</p>
-    <p>Powered by Nginx, GitHub and Cloudflare.</p>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="SimplyJulian, back to top">simplyjulian</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="container hero-inner">
+        <h1 id="intro-title">Hi, I’m<br>Julian.</h1>
+        <div class="hero-intro">
+          <p class="lead">A student exploring AI, technology, and real estate photography.</p>
+          <a class="button" href="#contact">Let’s talk</a>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="about section" data-theme="whiteprint" aria-labelledby="about-title">
+      <div class="container about-inner">
+        <h2 id="about-title">A student, learning<br>by building.</h2>
+        <p class="about-statement">I’m a student interested in technology and photography, building this site while figuring out what I want to create next.</p>
+      </div>
+    </section>
+    <section id="interests" class="interests section" data-theme="whiteprint" aria-labelledby="interests-title">
+      <div class="container">
+        <h2 id="interests-title">AI, technology and photography.</h2>
+        <dl class="interest-list">
+          <div class="interest-row">
+            <dt>Pro AI</dt>
+            <dd>Curious about how it can support learning and creative work.</dd>
+          </div>
+          <div class="interest-row">
+            <dt>Real estate photography</dt>
+            <dd>A direction I’d like to explore through light, spaces and composition.</dd>
+          </div>
+          <div class="interest-row">
+            <dt>Building and experimenting</dt>
+            <dd>Trying new tools and learning how the pieces work together.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section id="contact" class="contact section" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <div class="contact-copy">
+          <h2 id="contact-title">Talk AI.<br>Talk photography.</h2>
+          <p class="lead">Friends, new connections and future collaborators are welcome here.</p>
+        </div>
+        <form id="contact-form" class="contact-form" action="/api/contact" method="post" data-endpoint="/api/contact" novalidate aria-describedby="form-instructions">
+          <p id="form-instructions" class="form-instructions">All fields are required.</p>
+          <div class="form-row">
+            <div class="field">
+              <label for="contact-name">Your name</label>
+              <input class="field-control" id="contact-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-help">
+              <p id="name-help" class="field-help"></p>
+            </div>
+            <div class="field">
+              <label for="contact-email">Email address</label>
+              <input class="field-control" id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-required="true" aria-describedby="email-help">
+              <p id="email-help" class="field-help"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="contact-message">Your message</label>
+            <textarea class="field-control" id="contact-message" name="message" rows="5" required aria-required="true" aria-describedby="message-help"></textarea>
+            <p id="message-help" class="field-help">10 to 5,000 characters.</p>
+          </div>
+          <div class="form-action">
+            <button id="contact-submit" class="button" type="submit" disabled>Send message</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite" data-state="idle"></p>
+          </div>
+          <noscript><p>This form needs JavaScript to send a message.</p></noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-name">simplyjulian</p>
+      <div class="footer-links">
+        <small>© 2026 SimplyJulian</small>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
-
