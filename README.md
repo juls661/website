@@ -15,7 +15,7 @@ Julian Grier’s personal website: a student exploring technology, AI and real e
 - Custom 404 page and a boxed **J** browser icon, including an Apple touch icon.
 - Privacy, Terms, refund information and service-provider disclosures.
 
-The site currently remains behind a public maintenance page. This repository contains the static frontend; the Express/PostgreSQL backend and server configuration are maintained separately.
+Release 1 is live at https://simplyjulian.works. This repository contains the static frontend; the Express/PostgreSQL backend and server configuration are maintained separately.
 
 ## Preview locally
 
