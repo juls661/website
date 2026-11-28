@@ -5,6 +5,7 @@
 /* Hallmark · finish-review: subagent · 1 finding · 1 resolved, section headings now use Julian's actual student and photography interests · gap: none */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, removed imaginary portfolio work and led with Julian's actual student status and interests */
 /* Hallmark · dismissed 41 · primary-fill is paired with primary-ink on the button, not general ink; the rendered cobalt label on the light fill passes contrast */
+/* Hallmark · dismissed F15 · the 960px legal reading measure applies only on separate policy documents; the About page keeps its 1440px container. */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -29,7 +30,7 @@ html { scroll-behavior: smooth; }
 .cookie-notice { border-block: var(--rule-hair) solid var(--color-rule-2); padding-block: var(--space-md); }
 .cookie-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
 .cookie-inner h2 { font-size: var(--text-lg); line-height: 1.4; letter-spacing: normal; margin-bottom: var(--space-2xs); }
-.cookie-inner p { font-size: var(--text-sm); max-width: 76ch; }
+.cookie-inner p { font-size: var(--text-sm); max-width: 75ch; }
 .cookie-inner a, .legal-page a, .contact-details a, .check-label a { text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .text-button { border: 0; background: var(--color-transparent); color: inherit; font: inherit; font-size: var(--text-sm); padding: 0; min-height: 48px; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
 .contact-details { font-size: var(--text-md); line-height: 1.7; overflow-wrap: anywhere; }
@@ -146,3 +147,7 @@ textarea.field-control { resize: vertical; min-height: 144px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.security-check { max-width: 100%; margin-block: var(--space-md); }
+
+.agreement-field a[href^="mailto:"] { white-space: nowrap; }

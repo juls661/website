@@ -10,7 +10,8 @@
   };
   const agreements = {
     termsAccepted: { input: form.elements.termsAccepted, help: document.querySelector('#terms-help'), error: 'Please agree to the Terms before sending.' },
-    privacyAcknowledged: { input: form.elements.privacyAcknowledged, help: document.querySelector('#privacy-help'), error: 'Please acknowledge the Privacy policy before sending.' }
+    privacyAcknowledged: { input: form.elements.privacyAcknowledged, help: document.querySelector('#privacy-help'), error: 'Please acknowledge the Privacy policy before sending.' },
+    securityConsent: { input: form.elements.securityConsent, help: document.querySelector('#security-help'), error: 'Allow the security check to use this form, or contact Julian by email.' }
   };
   const touched = new Set();
   const count = value => [...value].length;
@@ -51,6 +52,7 @@
     return valid;
   }
   for (const field of Object.values(agreements)) field.input.addEventListener('change', () => validateAgreement(field));
+  agreements.securityConsent.input.addEventListener('change', () => { if (!agreements.securityConsent.input.checked) window.ContactChallenge?.reset(); });
   button.disabled = false;
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -68,23 +70,33 @@
       firstInvalid.focus();
       return;
     }
-    const payload = Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.input.value.trim()]));
-    Object.assign(payload, { termsAccepted: agreements.termsAccepted.input.checked,
-      privacyAcknowledged: agreements.privacyAcknowledged.input.checked, policyVersion: form.dataset.policyVersion });
     sending = true;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    button.textContent = 'Sending…';
-    setStatus('Sending your message…', 'loading');
+    button.textContent = 'Checking…';
+    setStatus('Completing the security check…', 'loading');
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    let timeout;
     try {
+      if (!window.ContactChallenge) throw Object.assign(new Error('Security check unavailable.'), {code:'challenge_unavailable'});
+      const turnstileToken = await window.ContactChallenge.getToken(form.dataset.turnstileSitekey, document.querySelector('#contact-challenge'));
+      let changedInvalid;
+      for (const name of Object.keys(fields)) if (!validate(name) && !changedInvalid) changedInvalid = fields[name].input;
+      for (const field of Object.values(agreements)) if (!validateAgreement(field) && !changedInvalid) changedInvalid = field.input;
+      if (changedInvalid) { setStatus('Check the highlighted fields, then try again.', 'error'); changedInvalid.focus(); return; }
+      const payload = Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.input.value.trim()]));
+      Object.assign(payload, {termsAccepted:agreements.termsAccepted.input.checked, privacyAcknowledged:agreements.privacyAcknowledged.input.checked, securityConsent:agreements.securityConsent.input.checked, policyVersion:form.dataset.policyVersion, turnstileToken});
+      button.textContent = 'Sending…';
+      setStatus('Sending your message…', 'loading');
+      timeout = setTimeout(() => controller.abort(), 15000);
       const response = await fetch(form.dataset.endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload), signal: controller.signal, credentials: 'same-origin'
       });
-      if (response.status === 429) {
-        setStatus('Please wait a few minutes before sending another message.', 'error');
+      if (response.status === 403) {
+        setStatus('The security check could not be accepted. Try again for a fresh check.', 'error');
+      } else if (response.status === 429) {
+        setStatus('Please wait before trying again, or email Julian using the address above.', 'error');
       } else if (response.status === 503) {
         setStatus('Messages are temporarily unavailable. Please try again in a few minutes.', 'error');
       } else if (response.status === 409) {
@@ -108,10 +120,11 @@
       } else {
         setStatus('Your message could not be sent. Please try again in a moment.', 'error');
       }
-    } catch {
-      setStatus('Your message could not be sent. Check your connection and try again.', 'error');
+    } catch (error) {
+      setStatus(error?.code === 'challenge_unavailable' ? 'The security check could not finish. Try again or email Julian using the address above.' : 'Your message could not be sent. Check your connection and try again.', 'error');
     } finally {
       clearTimeout(timeout);
+      window.ContactChallenge?.reset();
       sending = false;
       button.disabled = false;
       button.removeAttribute('aria-busy');

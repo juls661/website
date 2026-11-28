@@ -5,14 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1237bd">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
   <script src="privacy-ui.js" defer></script>
   <title>Julian | Student, AI &amp; photography</title>
   <meta name="description" content="Meet Julian, a student who is pro AI and exploring a future in real estate photography. Learn about his interests and get in touch.">
   <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="security-challenge.js" defer></script>
   <script src="app.js" defer></script>
-</head>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -25,7 +26,7 @@
     </nav>
   </header>
   <aside id="cookie-notice" class="cookie-notice" aria-labelledby="cookie-title">
-    <div class="container cookie-inner"><div><h2 id="cookie-title">Cookies &amp; privacy</h2><p>No analytics or advertising trackers are used by this site. Cloudflare may use necessary security cookies. <a href="privacy.html">Read the Privacy policy</a>.</p></div><button class="button" type="button" data-dismiss-cookies>Got it</button></div>
+    <div class="container cookie-inner"><div><h2 id="cookie-title">Cookies &amp; privacy</h2><p>No optional analytics or advertising trackers are used. Cloudflare provides necessary security checks and may use security cookies. <a href="privacy.html">Read the Privacy policy</a>.</p></div><button class="button" type="button" data-dismiss-cookies>Got it</button></div>
   </aside>
   <main id="main">
     <section class="hero" aria-labelledby="intro-title">
@@ -66,14 +67,14 @@
       <div class="container contact-inner">
         <div class="contact-copy">
           <h2 id="contact-title">Talk AI.<br>Talk photography.</h2>
-          <p class="lead">Friends, new connections and future collaborators are welcome here.</p>
-          <p class="contact-details">Julian Grier · California, USA<br><a href="mailto:admin@simplyjulian.works">admin@simplyjulian.works</a></p>
+          <p class="lead">Friends and future collaborators welcome.</p>
+          <p class="contact-details">Julian Grier, California, USA<br><a href="mailto:admin@simplyjulian.works">admin@simplyjulian.works</a></p>
         </div>
-        <form id="contact-form" class="contact-form" action="/api/contact" method="post" data-endpoint="/api/contact" data-policy-version="2026-11-27-v1" novalidate aria-describedby="form-instructions">
-          <p id="form-instructions" class="form-instructions">All fields are required. A name or alias is welcome. Please do not send secrets or sensitive information. This form is for ages 13 and up; a parent or guardian can enquire using their own details.</p>
+        <form id="contact-form" class="contact-form" action="/api/contact" method="post" data-endpoint="/api/contact" data-policy-version="2026-11-28-v1" data-turnstile-sitekey="0x4AAAAAAGW1FCpCOnzYGK45" novalidate aria-describedby="form-instructions">
+          <p id="form-instructions" class="form-instructions">All fields are required. Use a name or alias. Ages 13+. Adults can enquire for children. Leave out secrets and sensitive information.</p>
           <div class="form-row">
             <div class="field">
-              <label for="contact-name">Your name or alias</label>
+              <label for="contact-name">Name or alias</label>
               <input class="field-control" id="contact-name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-help">
               <p id="name-help" class="field-help"></p>
             </div>
@@ -84,15 +85,18 @@
             </div>
           </div>
           <div class="field">
-            <label for="contact-message">Your message</label>
+            <label for="contact-message">Message</label>
             <textarea class="field-control" id="contact-message" name="message" rows="5" required aria-required="true" aria-describedby="message-help"></textarea>
             <p id="message-help" class="field-help">10 to 5,000 characters.</p>
           </div>
           <div class="agreement-fields">
             <div class="agreement-field"><label class="check-label" for="terms-accepted"><input id="terms-accepted" name="termsAccepted" type="checkbox" required aria-required="true" aria-describedby="terms-help"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of use<span class="visually-hidden"> (opens in a new tab)</span></a>.</span></label><p id="terms-help" class="field-help"></p></div>
             <div class="agreement-field"><label class="check-label" for="privacy-acknowledged"><input id="privacy-acknowledged" name="privacyAcknowledged" type="checkbox" required aria-required="true" aria-describedby="privacy-help"><span>I acknowledge the <a href="privacy.html" target="_blank" rel="noopener">Privacy policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</span></label><p id="privacy-help" class="field-help"></p></div>
-            <p class="field-help">Your message and agreement record are kept for 180 days. This does not subscribe you to marketing.</p>
+            <div class="agreement-field"><label class="check-label" for="security-consented"><input id="security-consented" name="securityConsent" type="checkbox" required aria-required="true" aria-describedby="security-help"><span>I allow Cloudflare’s security check and its use of browser/network signals to improve bot detection. I can <a href="mailto:admin@simplyjulian.works">email Julian instead</a>.</span></label><p id="security-help" class="field-help"></p></div>
+            <p class="field-help">Kept 180 days. No marketing.</p>
           </div>
+          <div id="contact-challenge" class="security-check" hidden aria-describedby="challenge-help"></div>
+          <p id="challenge-help" class="visually-hidden">Cloudflare security check.</p>
           <div class="form-action">
             <button id="contact-submit" class="button" type="submit" disabled>Send message</button>
             <p id="form-status" class="form-status" role="status" aria-live="polite" data-state="idle"></p>
