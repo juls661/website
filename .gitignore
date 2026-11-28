@@ -1,0 +1,19 @@
+# Secrets and private visitor data must never enter the public-site repository.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.sql
+*.sqlite*
+*.db
+*.log
+*.bak
+*.backup
+privacy-exports/
+backups/
+node_modules/
+.hallmark/
+work/
+.DS_Store
