@@ -17,3 +17,4 @@ node_modules/
 .hallmark/
 work/
 .DS_Store
+*.env
