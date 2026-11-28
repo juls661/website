@@ -1,0 +1,26 @@
+/* Hallmark · shape: error page · genre: modern-minimal · theme: Blueprint (existing project system) · job: recover · posture: drenched · hero: Ledge · nav: existing quiet bar · footer: existing letter close · imagery: none · signature: the real 404 status in cobalt typography · axes: mid/geometric-sans/neutral · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: S, use the real HTTP status and functional recovery links; no invented material. */
+/* Hallmark · hero-review: ship · 0 findings */
+/* Hallmark · finish-review: subagent · ship · 0 findings · gap: none */
+@import url("/styles.css");
+.error-page { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
+.error-main { display: flex; align-items: center; padding-block: var(--space-2xl); }
+.error-inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--gap-columns); }
+.error-code { font-variant-numeric: tabular-nums; font-size: clamp(8rem, 21vw, 20rem); font-weight: var(--display-weight); line-height: 0.9; letter-spacing: var(--tracking-display); min-width: 0; }
+.error-copy { display: flex; flex-direction: column; align-items: start; gap: var(--space-lg); min-width: 0; }
+.error-copy h1 { text-wrap: balance; max-width: 12ch; font-size: clamp(2.75rem, 5vw, 5rem); }
+.error-copy .lead { max-width: 34ch; color: var(--color-ink-2); }
+.error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+.error-contact { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline; text-underline-offset: 0.25em; }
+.error-contact:hover { color: var(--color-ink-2); }
+.error-contact:active { opacity: 0.75; }
+.error-contact:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+@media (max-width: 40rem) {
+  .error-main { padding-block: var(--space-xl); }
+  .error-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .error-code { font-variant-numeric: tabular-nums; font-size: clamp(7rem, 35vw, 11rem); }
+  .error-copy { gap: var(--space-md); }
+  .error-copy h1 { text-wrap: balance; font-size: var(--text-3xl); max-width: 14ch; }
+  .error-page .site-footer { padding-block: var(--space-lg); }
+  .error-page .footer-name { font-size: var(--text-2xl); }
+}
