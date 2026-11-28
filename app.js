@@ -8,6 +8,10 @@
     email: { input: form.elements.email, help: document.querySelector('#email-help'), hint: '' },
     message: { input: form.elements.message, help: document.querySelector('#message-help'), hint: '10 to 5,000 characters.' }
   };
+  const agreements = {
+    termsAccepted: { input: form.elements.termsAccepted, help: document.querySelector('#terms-help'), error: 'Please agree to the Terms before sending.' },
+    privacyAcknowledged: { input: form.elements.privacyAcknowledged, help: document.querySelector('#privacy-help'), error: 'Please acknowledge the Privacy policy before sending.' }
+  };
   const touched = new Set();
   const count = value => [...value].length;
   const control = /[\u0000-\u001f\u007f]/;
@@ -39,6 +43,14 @@
       if (!sending && status.dataset.state !== 'idle') setStatus('', 'idle');
     });
   }
+  function validateAgreement(field) {
+    const valid = field.input.checked;
+    field.input.setAttribute('aria-invalid', valid ? 'false' : 'true');
+    field.help.textContent = valid ? '' : field.error;
+    field.help.dataset.error = valid ? 'false' : 'true';
+    return valid;
+  }
+  for (const field of Object.values(agreements)) field.input.addEventListener('change', () => validateAgreement(field));
   button.disabled = false;
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -48,12 +60,17 @@
       touched.add(name);
       if (!validate(name) && !firstInvalid) firstInvalid = fields[name].input;
     }
+    for (const field of Object.values(agreements)) {
+      if (!validateAgreement(field) && !firstInvalid) firstInvalid = field.input;
+    }
     if (firstInvalid) {
       setStatus('Check the highlighted fields, then try again.', 'error');
       firstInvalid.focus();
       return;
     }
     const payload = Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.input.value.trim()]));
+    Object.assign(payload, { termsAccepted: agreements.termsAccepted.input.checked,
+      privacyAcknowledged: agreements.privacyAcknowledged.input.checked, policyVersion: form.dataset.policyVersion });
     sending = true;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
@@ -70,6 +87,8 @@
         setStatus('Please wait a few minutes before sending another message.', 'error');
       } else if (response.status === 503) {
         setStatus('Messages are temporarily unavailable. Please try again in a few minutes.', 'error');
+      } else if (response.status === 409) {
+        setStatus('The policies have changed. Reload this page, review them, and try again.', 'error');
       } else if (response.status === 400) {
         setStatus('Your message could not be accepted. Check the fields and try again.', 'error');
       } else if (response.status === 201) {
@@ -77,6 +96,9 @@
         if (receipt.status !== 'received' || !/^[a-f0-9-]{36}$/.test(receipt.id)) throw new Error('Invalid receipt');
         form.reset();
         touched.clear();
+        for (const field of Object.values(agreements)) {
+          field.input.removeAttribute('aria-invalid'); field.help.textContent = ''; delete field.help.dataset.error;
+        }
         for (const field of Object.values(fields)) {
           field.input.removeAttribute('aria-invalid');
           field.help.textContent = field.hint;
