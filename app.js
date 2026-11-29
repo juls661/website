@@ -85,7 +85,7 @@
       for (const field of Object.values(agreements)) if (!validateAgreement(field) && !changedInvalid) changedInvalid = field.input;
       if (changedInvalid) { setStatus('Check the highlighted fields, then try again.', 'error'); changedInvalid.focus(); return; }
       const payload = Object.fromEntries(Object.entries(fields).map(([name, field]) => [name, field.input.value.trim()]));
-      Object.assign(payload, {termsAccepted:agreements.termsAccepted.input.checked, privacyAcknowledged:agreements.privacyAcknowledged.input.checked, securityConsent:agreements.securityConsent.input.checked, policyVersion:form.dataset.policyVersion, turnstileToken});
+      Object.assign(payload, {termsAccepted:agreements.termsAccepted.input.checked, privacyAcknowledged:agreements.privacyAcknowledged.input.checked, securityConsent:agreements.securityConsent.input.checked, policyVersion:form.dataset.policyVersion, website:form.elements.website?.value ?? '', turnstileToken});
       button.textContent = 'Sending…';
       setStatus('Sending your message…', 'loading');
       timeout = setTimeout(() => controller.abort(), 15000);
