@@ -19,15 +19,15 @@
   <header class="site-header">
     <nav class="container site-nav" aria-label="Main navigation">
       <a class="wordmark" href="#top" aria-label="SimplyJulian, back to top">simplyjulian</a>
-      <div class="nav-links">
+      <div class="nav-links"><a href="/pages/photography">Photography</a><a href="/pages/projects">Projects</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="https://status.simplyjulian.works">Status</a>
-      </div>
+      <a href="/admin/">Sign in</a></div>
     </nav>
   </header>
   <aside id="cookie-notice" class="cookie-notice" aria-labelledby="cookie-title">
-    <div class="container cookie-inner"><div><h2 id="cookie-title">Cookies &amp; privacy</h2><p>No optional analytics or advertising trackers are used. Cloudflare provides necessary security checks and may use security cookies. <a href="/privacy">Read the Privacy policy</a>.</p></div><button class="button" type="button" data-dismiss-cookies>Got it</button></div>
+    <div class="container cookie-inner"><div><h2 id="cookie-title">Cookies &amp; privacy</h2><p>Cookie-free, first-party traffic counts help improve this site. No advertising trackers are used. Cloudflare provides necessary security checks and may use security cookies. <a href="/privacy">Read the Privacy policy</a>.</p></div><button class="button" type="button" data-dismiss-cookies>Got it</button></div>
   </aside>
   <main id="main">
     <section class="hero" aria-labelledby="intro-title">
@@ -71,7 +71,8 @@
           <p class="lead">Friends and future collaborators welcome.</p>
           <p class="contact-details">Julian Grier, California, USA<br><a href="mailto:admin@simplyjulian.works">admin@simplyjulian.works</a></p>
         </div>
-        <form id="contact-form" class="contact-form" action="/api/contact" method="post" data-endpoint="/api/contact" data-policy-version="2026-11-28-v1" data-turnstile-sitekey="0x4AAAAAAGW1FCpCOnzYGK45" novalidate aria-describedby="form-instructions">
+        <form id="contact-form" class="contact-form" action="/api/contact" method="post" data-endpoint="/api/contact" data-policy-version="2026-11-29-v1" data-turnstile-sitekey="0x4AAAAAAGW1FCpCOnzYGK45" novalidate aria-describedby="form-instructions">
+          <div hidden aria-hidden="true"><label for="contact-website">Leave this empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <p id="form-instructions" class="form-instructions">All fields are required. Use a name or alias. Ages 13+. Adults can enquire for children. Leave out secrets and sensitive information.</p>
           <div class="form-row">
             <div class="field">
