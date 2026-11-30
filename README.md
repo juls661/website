@@ -4,7 +4,7 @@
 
 Julian Grier’s personal website: a student exploring technology, AI and real estate photography. Built as a place for friends, new connections and future collaborators to learn about Julian and get in touch.
 
-[Website](https://simplyjulian.works) · [Service status](https://status.simplyjulian.works) · [Contact Julian](mailto:admin@simplyjulian.works)
+[Website](https://simplyjulian.works) · [Service status](https://status.simplyjulian.works) · [Contact Julian](mailto:contact@simplyjulian.works)
 
 ## What’s here
 
@@ -49,7 +49,7 @@ Nginx serves the frontend on Debian through Cloudflare Tunnel. The separate Node
 
 Better Stack monitors the Debian origin, Nginx, backend, PostgreSQL and Cloudflare Tunnel through conditional heartbeat checks. The public status page is [status.simplyjulian.works](https://status.simplyjulian.works).
 
-The contact form does not provide accounts, bookings, payments or marketing subscriptions. A receipt means the message was stored; email notifications are not currently enabled.
+The contact form does not provide accounts, bookings, payments or marketing subscriptions. A receipt means the message was stored. New submissions under policy 2026-11-29-v2 are queued for a plain-text owner notification to contact@simplyjulian.works through SMTP2GO. Provider acceptance and inbox delivery are separate; mail failures do not discard the saved message. No automatic visitor receipt or marketing email is sent.
 
 ## Changes and deployment
 
@@ -59,4 +59,4 @@ Policy text and consent labels must stay aligned with the version and hashes arc
 
 Keep database credentials, Turnstile secret keys, SSH keys, private heartbeat URLs and visitor records out of this repository. The public Turnstile sitekey and Better Stack status badge are intended to be visible.
 
-For site enquiries, contact [admin@simplyjulian.works](mailto:admin@simplyjulian.works). Please do not include passwords, keys or visitors’ personal information in GitHub issues.
+For site enquiries, contact [contact@simplyjulian.works](mailto:contact@simplyjulian.works). Please do not include passwords, keys or visitors’ personal information in GitHub issues.
